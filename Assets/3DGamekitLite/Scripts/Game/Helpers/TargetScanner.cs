@@ -58,7 +58,11 @@ namespace Gamekit3D
                         viewBlockerLayerMask, QueryTriggerInteraction.Ignore);
 
                     if (canSee)
+                    {
+                        AudioManager.instance.inCombat = true;
                         return PlayerController.instance;
+                    }
+                        
                 }
             }
 
