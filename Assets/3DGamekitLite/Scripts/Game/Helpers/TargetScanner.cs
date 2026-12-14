@@ -22,7 +22,7 @@ namespace Gamekit3D
         /// <param name="detector">The transform from which run the detection</param>
         /// /// <param name="useHeightDifference">If the computation should comapre the height difference to the maxHeightDifference value or ignore</param>
         /// <returns>The player controller if visible, null otherwise</returns>
-        public PlayerController Detect(Transform detector, bool useHeightDifference = true)
+        public PlayerController Detect(Transform detector, bool useHeightDifference = true, bool isboss = false)
         {
             //if either the player is not spwned or they are spawning, we do not target them
             if (PlayerController.instance == null || PlayerController.instance.respawning)
@@ -59,7 +59,8 @@ namespace Gamekit3D
 
                     if (canSee)
                     {
-                        AudioManager.instance.inCombat = true;
+                        if(!isboss) 
+                            AudioManager.instance.inCombat = true;
                         return PlayerController.instance;
                     }
                         
